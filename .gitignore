@@ -5,6 +5,7 @@ api/.idea
 api/target
 api/HELP.md
 api/*.log
+api/.pgdata
 
 
 web/.next

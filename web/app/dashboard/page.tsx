@@ -1,24 +1,15 @@
-"use client";
+// app/dashboard/page.tsx (Server Component by default)
 
-import { Item } from "../_lib/types";
-import { uploadReceipt } from "./uploadReceipt";
-import { useActionState } from "react";
+import Dashboard from "./Dashboard";
 
-export default function Dashboard() {
-  const [state, formAction] = useActionState(uploadReceipt, {items: []});
+export default async function DashboardPage() {
+  // ✅ Fetch happens on the server *before rendering*
+  const res = await fetch("http://localhost:8080/api/v1/receipts", {
+    method: 'GET',
+    cache: "no-store",
+  });
+  const data = await res.json();
+  console.log(data);
 
-  return <section>
-    <div>
-      <form action={formAction}>
-        <label>Upload your Receipt!</label>
-        <input type="file" name="receipt" id="receipt" />
-        <button type="submit">Upload</button>
-      </form>
-    </div>
-    <div>
-      {state.items?.map((it: Item, i: number) => (
-        <span key={i} >Name: {it.name}, Qty: {it.qty}, Price: {it.price} <br /></span>
-      ))}
-    </div>
-  </section>
+  return <Dashboard receipts={data.items} />;
 }

@@ -6,18 +6,18 @@ import java.util.HashMap;
 @Service
 public class ReceiptsService {
 
-    HashMap<String, Receipt> receipts = new HashMap<>();
+    HashMap<String, ReceiptRecord> receipts = new HashMap<>();
 
-    public Boolean addReceipt(Receipt receipt) {
+    public Boolean addReceipt(ReceiptRecord receipt) {
         this.receipts.put(receipt.id(), receipt);
         return true;
     }
 
-    public Receipt getReceiptById(String id) {
+    public ReceiptRecord getReceiptById(String id) {
         return this.receipts.get(id);
     }
 
-    public Boolean updateReceipt(Receipt receipt) {
+    public Boolean updateReceipt(ReceiptRecord receipt) {
         if (this.receipts.containsKey(receipt.id())) {
             this.receipts.put(receipt.id(), receipt);
             return true;

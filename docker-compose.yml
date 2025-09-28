@@ -1,4 +1,13 @@
 services:
+  db:
+    image: postgres:16
+    environment:
+      - POSTGRES_DB=rbiq
+      - POSTGRES_USER=rbiq
+      - POSTGRES_PASSWORD=rbiq
+    ports: ["5432:5432"]
+    volumes:
+      - ./api/.pgdata:/var/lib/postgresql/data
   api:
     build:
       context: ./api
