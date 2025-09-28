@@ -1,0 +1,10 @@
+services:
+  api:
+    build:
+      context: ./api
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./api/var:/app/var
+    environment:
+      - JAVA_TOOL_OPTIONS=-XX:+UseContainerSupport
